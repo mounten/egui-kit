@@ -118,7 +118,7 @@ pub fn view(
                 "Discard",
             ),
         };
-        let modal = egui::Modal::new(egui::Id::new("discard_draft")).show(ui.ctx(), |ui| {
+        let modal = egui::Modal::new(egui::Id::unique("discard_draft")).show(ui.ctx(), |ui| {
             ui.heading(heading);
             ui.label(text);
             ui.horizontal(|ui| {

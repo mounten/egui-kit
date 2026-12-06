@@ -159,7 +159,7 @@ impl ViewTransition {
     pub fn show(&self, ui: &mut Ui, mut children: Children<'_>) {
         children.uses_transitions.set(true);
         let rect = ui.available_rect_before_wrap();
-        let children_id = ui.id().with("egui_kit_children");
+        let children_id = ui.scope_id().with("egui_kit_children");
 
         let frame = children.transition.as_deref().and_then(|transition| {
             let state = transition.state();
@@ -188,7 +188,7 @@ impl ViewTransition {
 
         let Some(frame) = frame else {
             // Same id as during transitions, so widget state survives the end of the animation.
-            let mut page = ui.new_child(UiBuilder::new().id(children_id).max_rect(rect));
+            let mut page = ui.new_child(UiBuilder::new().scope_id(children_id).max_rect(rect));
             children.show(&mut page);
             ui.advance_cursor_after_rect(page.min_rect());
             return;
@@ -217,7 +217,7 @@ impl ViewTransition {
 fn layer_ui(ui: &mut Ui, id: Id, rect: Rect, clip: Rect, layer: Layer) -> Ui {
     let mut child = ui.new_child(
         UiBuilder::new()
-            .id(id)
+            .scope_id(id)
             .max_rect(rect.translate(layer.offset)),
     );
     child.set_clip_rect(clip);

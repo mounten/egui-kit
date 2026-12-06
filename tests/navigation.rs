@@ -239,6 +239,7 @@ fn scroll_by(ctx: &egui::Context, app: &mut RouterApp<AppState>, delta: f32) {
                 delta: egui::vec2(0.0, -delta),
                 modifiers: egui::Modifiers::NONE,
                 phase: egui::TouchPhase::Move,
+                source: egui::MouseWheelSource::Unknown,
             },
         ],
         ..Default::default()

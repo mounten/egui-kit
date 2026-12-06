@@ -53,7 +53,7 @@ pub fn view(
     // The modal lives in its own egui layer, which a view transition can't fade out.
     let open = open.map(|open| open.0).filter(|_| !nav.is_outgoing());
     if let Some(photo) = open.and_then(|id| data.photos.iter().find(|photo| photo.id == id)) {
-        let modal = egui::Modal::new(egui::Id::new("photo_modal")).show(ui.ctx(), |ui| {
+        let modal = egui::Modal::new(egui::Id::unique("photo_modal")).show(ui.ctx(), |ui| {
             ui.heading(&photo.title);
             swatch(ui, photo, 320.0);
             ui.horizontal(|ui| {
