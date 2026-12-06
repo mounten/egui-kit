@@ -60,7 +60,7 @@ impl Scroll<'_> {
         }
         let output = area.show(ui, add_contents);
         if !frame.outgoing {
-            frame.scroll.offset.set(output.state.offset.y);
+            frame.scroll.offset.set(output.state.clamped_offset().y);
         }
         output.inner
     }

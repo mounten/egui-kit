@@ -88,7 +88,7 @@ where
 
     /// Where the value is kept in egui's [memory](egui::Memory).
     pub fn id() -> Id {
-        Id::new(("egui_kit::PersistentState", type_name::<T>()))
+        Id::unique(("egui_kit::PersistentState", type_name::<T>()))
     }
 }
 
